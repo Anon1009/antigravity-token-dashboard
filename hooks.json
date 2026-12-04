@@ -3,28 +3,28 @@
     "SessionStart": [
       {
         "type": "command",
-        "command": "/usr/bin/python3 ./hooks/record_timing.py SessionStart",
+        "command": "node ./hooks/record_timing.mjs SessionStart",
         "timeout": 5
       }
     ],
     "PreInvocation": [
       {
         "type": "command",
-        "command": "/usr/bin/python3 ./hooks/record_timing.py PreInvocation",
+        "command": "node ./hooks/record_timing.mjs PreInvocation",
         "timeout": 5
       }
     ],
     "PostInvocation": [
       {
         "type": "command",
-        "command": "/usr/bin/python3 ./hooks/record_timing.py PostInvocation",
+        "command": "node ./hooks/record_timing.mjs PostInvocation",
         "timeout": 5
       }
     ],
     "Stop": [
       {
         "type": "command",
-        "command": "/usr/bin/python3 ./hooks/record_timing.py Stop",
+        "command": "node ./hooks/record_timing.mjs Stop",
         "timeout": 5
       }
     ]
