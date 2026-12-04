@@ -25,8 +25,11 @@
       --td-bad: #dc2626;
       --td-bad-soft: rgba(220, 38, 38, 0.14);
       --td-teal: #0f766e;
+      --td-emerald: #047857;
+      --td-emerald-soft: rgba(4, 120, 87, 0.13);
 
       --title-brand: #1d4ed8;
+      --title-cost: #047857;
       --title-speed: #1d4ed8;
       --title-cache: #0f766e;
       --title-total: #6d28d9;
@@ -56,8 +59,11 @@
       --td-bad: #f87171;
       --td-bad-soft: rgba(248, 113, 113, 0.18);
       --td-teal: #2dd4bf;
+      --td-emerald: #34d399;
+      --td-emerald-soft: rgba(52, 211, 153, 0.18);
 
       --title-brand: #93c5fd;
+      --title-cost: #34d399;
       --title-speed: #60a5fa;
       --title-cache: #2dd4bf;
       --title-total: #c084fc;
@@ -85,8 +91,11 @@
         --td-bad: #f87171;
         --td-bad-soft: rgba(248, 113, 113, 0.18);
         --td-teal: #2dd4bf;
+        --td-emerald: #34d399;
+        --td-emerald-soft: rgba(52, 211, 153, 0.18);
 
         --title-brand: #93c5fd;
+        --title-cost: #34d399;
         --title-speed: #60a5fa;
         --title-cache: #2dd4bf;
         --title-total: #c084fc;
@@ -166,6 +175,12 @@
       border-color: transparent;
     }
 
+    .status-pill.warn {
+      background: var(--td-warn-soft);
+      color: var(--td-warn);
+      border-color: transparent;
+    }
+
     .dot {
       width: 6px;
       height: 6px;
@@ -184,7 +199,7 @@
 
     .controls {
       display: grid;
-      grid-template-columns: 1fr 1fr auto;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
       gap: 6px;
     }
 
@@ -204,6 +219,7 @@
       font-size: 11px;
       padding: 0 8px;
       outline: none;
+      min-width: 0;
     }
 
     select:focus, button.icon-btn:focus-visible {
@@ -243,6 +259,23 @@
       min-width: 0;
     }
 
+    .card-cost {
+      grid-column: 1 / -1;
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--td-emerald) 7%, var(--td-card-bg)),
+        var(--td-card-bg) 68%
+      );
+    }
+
+    .cost-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .card-head {
       display: flex;
       align-items: center;
@@ -269,10 +302,12 @@
       flex-shrink: 0;
     }
 
+    .card-cost .card-label { color: var(--title-cost); }
     .card-speed .card-label { color: var(--title-speed); }
     .card-cache .card-label { color: var(--title-cache); }
     .card-total .card-label { color: var(--title-total); }
     .card-context .card-label { color: var(--title-context); }
+    .card-models .card-label,
     .card-chart .card-label,
     .card-table .card-label { color: var(--title-section); }
 
@@ -287,6 +322,7 @@
     }
 
     .badge.ok { background: var(--td-ok-soft); color: var(--td-ok); }
+    .badge.emerald { background: var(--td-emerald-soft); color: var(--td-emerald); }
     .badge.warn { background: var(--td-warn-soft); color: var(--td-warn); }
     .badge.bad { background: var(--td-bad-soft); color: var(--td-bad); }
     .badge.accent { background: var(--td-accent-soft); color: var(--td-accent); }
@@ -298,6 +334,11 @@
       letter-spacing: -0.5px;
       font-variant-numeric: tabular-nums;
       line-height: 1.15;
+    }
+
+    .card-cost .kpi-value {
+      font-size: 23px;
+      color: var(--title-cost);
     }
 
     .kpi-unit {
@@ -337,6 +378,7 @@
     .bar-fill.warn { background: var(--td-warn); }
     .bar-fill.bad { background: var(--td-bad); }
     .bar-fill.teal { background: var(--td-teal); }
+    .bar-fill.emerald { background: var(--td-emerald); }
 
     .breakdown-row {
       display: flex;
@@ -350,14 +392,15 @@
       padding: 2px 6px;
       border-radius: 5px;
       background: var(--td-sunken);
-      color: var(--td-fg);
-      font-variant-numeric: tabular-nums;
+      color: var(--td-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .chip span {
-      color: var(--td-muted);
-      font-family: var(--font-sans);
-      margin-right: 3px;
+    .chip b {
+      color: var(--td-fg);
+      font-weight: 600;
     }
 
     .section-head {
@@ -381,11 +424,11 @@
       background: transparent;
       color: var(--td-muted);
       font-family: var(--font-sans);
-      font-size: 11px;
-      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 550;
+      padding: 3px 7px;
       border-radius: 5px;
       cursor: pointer;
-      font-weight: 550;
     }
 
     .tab-btn.active {
@@ -395,9 +438,12 @@
     }
 
     .chart-wrap {
-      position: relative;
       width: 100%;
-      height: 116px;
+      height: 112px;
+      position: relative;
+      border-radius: 7px;
+      background: var(--td-sunken);
+      overflow: hidden;
     }
 
     .chart-svg {
@@ -413,20 +459,23 @@
       justify-content: center;
       color: var(--td-faint);
       font-size: 11px;
+      padding: 0 10px;
+      text-align: center;
     }
 
     .chart-tooltip {
       font-family: var(--font-mono);
       font-size: 10.5px;
       color: var(--td-muted);
-      min-height: 16px;
+      min-height: 15px;
       font-variant-numeric: tabular-nums;
     }
 
     .table-wrap {
-      overflow-x: auto;
-      max-height: 220px;
+      max-height: 215px;
       overflow-y: auto;
+      border-radius: 7px;
+      border: 1px solid var(--td-border);
     }
 
     table {
@@ -436,41 +485,85 @@
       font-variant-numeric: tabular-nums;
     }
 
-    th, td {
-      text-align: right;
-      padding: 5px 6px;
-      border-bottom: 1px solid var(--td-border);
-      white-space: nowrap;
-    }
-
-    th:first-child, td:first-child {
-      text-align: left;
-    }
-
-    th {
-      font-weight: 700;
-      color: var(--title-table-head);
+    thead th {
       position: sticky;
       top: 0;
       background: var(--td-card-bg);
+      color: var(--title-table-head);
+      font-weight: 650;
+      text-align: right;
+      padding: 5px 6px;
+      border-bottom: 1px solid var(--td-border);
       z-index: 1;
+      white-space: nowrap;
     }
 
-    td.mono {
+    thead th:first-child {
+      text-align: left;
+    }
+
+    tbody td {
+      padding: 5px 6px;
+      text-align: right;
+      border-bottom: 1px solid color-mix(in srgb, var(--td-border) 55%, transparent);
+      color: var(--td-fg);
+      white-space: nowrap;
+    }
+
+    tbody td:first-child {
+      text-align: left;
+      color: var(--td-muted);
       font-family: var(--font-mono);
     }
 
-    tr:last-child td {
+    tbody tr:last-child td {
       border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--td-hover);
+    }
+
+    tbody tr.clickable-row {
+      cursor: pointer;
+    }
+
+    tbody tr.active-row {
+      background: var(--td-accent-soft);
+    }
+
+    tbody tr.active-row td:first-child {
+      color: var(--td-accent);
+      font-weight: 650;
+    }
+
+    .model-pill {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--td-sunken);
+      color: var(--td-fg);
+    }
+
+    .cost-cell {
+      color: var(--title-cost);
+      font-weight: 600;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
     }
 
     .footer {
       font-size: 10.5px;
-      color: var(--td-muted);
+      color: var(--td-faint);
       display: flex;
       flex-direction: column;
       gap: 3px;
-      padding: 2px 2px 6px;
+      padding: 2px 2px 4px;
     }
   </style>
 </head>
@@ -488,12 +581,28 @@
     </div>
 
     <div class="controls">
-      <select id="conv-select" title="选择要查看的会话"></select>
-      <select id="model-select" title="上下文上限模型参照"></select>
+      <select id="conv-select" title="选择对话或查看全部近期会话汇总"></select>
+      <select id="family-select" title="按基础模型分类筛选（不区分思考档位）或查看全部模型总计"></select>
       <button id="refresh-btn" class="icon-btn" type="button">刷新</button>
     </div>
 
     <div class="kpi-grid">
+      <div class="card card-cost">
+        <div class="card-head">
+          <span class="card-label">等效 API 额度消耗 (USD)</span>
+          <span id="cost-saved-badge" class="badge emerald">缓存已省 $0.00</span>
+        </div>
+        <div class="cost-main">
+          <div class="kpi-value" id="cost-value">$0.00<span class="kpi-unit">USD</span></div>
+          <span class="kpi-sub" id="cost-step">最近一步 —</span>
+        </div>
+        <div class="breakdown-row">
+          <div class="chip"><span>新输入</span><b id="cost-input">$0.00</b></div>
+          <div class="chip"><span>缓存读</span><b id="cost-cache">$0.00</b></div>
+          <div class="chip"><span>输出</span><b id="cost-output">$0.00</b></div>
+        </div>
+      </div>
+
       <div class="card card-speed">
         <div class="card-head">
           <span class="card-label">实时输出速度</span>
@@ -518,14 +627,14 @@
         <div class="kpi-value" id="cache-value">—<span class="kpi-unit">%</span></div>
         <div class="bar-track"><div id="cache-bar" class="bar-fill teal" style="width: 0%"></div></div>
         <div class="kpi-sub">
-          <span id="cache-latest">本轮命中 —</span>
-          <span id="cache-read">累计读取 —</span>
+          <span id="cache-latest">最近一步 —</span>
+          <span id="cache-read">缓存读 —</span>
         </div>
       </div>
 
       <div class="card card-total">
         <div class="card-head">
-          <span class="card-label">对话总 Token</span>
+          <span class="card-label">总 Token 消耗</span>
           <span id="turns-badge" class="badge">0 轮</span>
         </div>
         <div class="kpi-value" id="total-value">—</div>
@@ -539,14 +648,35 @@
       <div class="card card-context">
         <div class="card-head">
           <span class="card-label">上下文占比</span>
-          <span id="ctx-badge" class="badge ok">正常</span>
+          <span id="ctx-badge" class="badge ok">充足</span>
         </div>
         <div class="kpi-value" id="ctx-value">—<span class="kpi-unit">%</span></div>
         <div class="bar-track"><div id="ctx-bar" class="bar-fill ok" style="width: 0%"></div></div>
         <div class="kpi-sub">
           <span id="ctx-detail">— / —</span>
-          <span id="ctx-projected">下轮预估 —</span>
+          <span id="ctx-projected">下轮约 —</span>
         </div>
+      </div>
+    </div>
+
+    <div class="card card-models" id="models-card">
+      <div class="section-head">
+        <span class="card-label">按模型分类汇总（不区分思考档位）</span>
+        <span class="badge" id="models-hint">点击行可筛选</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模型</th>
+              <th>步数</th>
+              <th>均速</th>
+              <th>总 Token</th>
+              <th>等效 USD</th>
+            </tr>
+          </thead>
+          <tbody id="models-tbody"></tbody>
+        </table>
       </div>
     </div>
 
@@ -555,6 +685,7 @@
         <span class="card-label">趋势图表</span>
         <div class="tabs">
           <button class="tab-btn active" data-chart="speed" type="button">tok/s</button>
+          <button class="tab-btn" data-chart="cost" type="button">费用$</button>
           <button class="tab-btn" data-chart="context" type="button">上下文%</button>
           <button class="tab-btn" data-chart="cache" type="button">缓存%</button>
         </div>
@@ -575,11 +706,11 @@
           <thead>
             <tr>
               <th>步序</th>
+              <th>模型</th>
               <th>tok/s</th>
               <th>输出</th>
-              <th>缓存%</th>
               <th>上下文</th>
-              <th>耗时</th>
+              <th>费用$</th>
             </tr>
           </thead>
           <tbody id="calls-tbody"></tbody>
@@ -588,13 +719,22 @@
     </div>
 
     <div class="footer">
-      <div>计算口径：tok/s = output_tokens / 单步响应耗时（含思考与首字等待）；上下文占比 = (新输入 + 缓存读) / 模型窗口上限。</div>
+      <div>注：等效 API 消耗按官方标准每百万 Token 单价（新输入 / 缓存读折扣 / 含思考输出）估算，仅作价值参考，不代表订阅实际扣费。</div>
       <div id="footer-note">正在等待当前对话同步...</div>
     </div>
   </div>
 
   <script>
     (function () {
+      const CLIENT_CORE_FAMILIES = [
+        { familyId: 'gemini-4-neon', familyName: 'Gemini 4 Neon', shortName: 'Neon', maxTokens: 1048576, pricing: { input: 3.0, cacheRead: 0.15, output: 15.0 } },
+        { familyId: 'gemini-4-carbon', familyName: 'Gemini 4 Carbon', shortName: 'Carbon', maxTokens: 1048576, pricing: { input: 4.0, cacheRead: 0.20, output: 20.0 } },
+        { familyId: 'gemini-4-hydrogen', familyName: 'Gemini 4 Hydrogen', shortName: 'Hydrogen', maxTokens: 1048576, pricing: { input: 1.5, cacheRead: 0.075, output: 7.5 } },
+        { familyId: 'orchestrator', familyName: 'Orchestrator', shortName: 'Orch', maxTokens: 1048576, pricing: { input: 3.0, cacheRead: 0.15, output: 15.0 } },
+        { familyId: 'claude-opus-5-5', familyName: 'Claude Opus 5.5', shortName: 'Opus 5.5', maxTokens: 1000000, pricing: { input: 4.0, cacheRead: 0.20, output: 20.0 } },
+        { familyId: 'claude-sonnet-5-5', familyName: 'Claude Sonnet 5.5', shortName: 'Sonnet 5.5', maxTokens: 1000000, pricing: { input: 2.0, cacheRead: 0.10, output: 10.0 } },
+      ];
+
       function syncHostTheme() {
         const inlineBg = document.documentElement.style.getPropertyValue('--background').trim();
         let isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -620,18 +760,38 @@
         attributeFilter: ['style'],
       });
 
-      const apiFetch = (url, opts) =>
-        window.sidecar && typeof window.sidecar.fetch === 'function'
-          ? window.sidecar.fetch(url, opts)
-          : fetch(url, opts);
+      const apiFetch = async (url, opts = {}, timeoutMs = 6000) => {
+        if (window.sidecar && typeof window.sidecar.fetch === 'function') {
+          return Promise.race([
+            window.sidecar.fetch(url, opts),
+            new Promise((_, reject) =>
+              setTimeout(() => reject(new Error('Request timeout')), timeoutMs)
+            ),
+          ]);
+        }
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        if (opts.signal) {
+          opts.signal.addEventListener('abort', () => ctrl.abort(), { once: true });
+        }
+        try {
+          return await fetch(url, { ...opts, signal: ctrl.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      };
 
       const state = {
         activeConvId: (window.sidecar && window.sidecar.conversationId) || '',
         selectedConvId: '',
+        selectedFamily: 'all',
         chartMode: 'speed',
         lastData: null,
-        models: [],
+        families: CLIENT_CORE_FAMILIES,
         pollTimer: null,
+        pollSeq: 0,
+        activeAbort: null,
+        consecutiveErrors: 0,
       };
 
       const $ = (id) => document.getElementById(id);
@@ -646,6 +806,15 @@
       function fmtExact(n) {
         if (n == null || !Number.isFinite(n)) return '—';
         return Math.round(n).toLocaleString();
+      }
+
+      function fmtUsd(v, { compact = false } = {}) {
+        if (v == null || !Number.isFinite(v)) return '$0.00';
+        if (v === 0) return '$0.00';
+        if (v < 0.001) return '<$0.001';
+        if (v < 0.01) return `$${v.toFixed(4)}`;
+        if (v < 0.1 && !compact) return `$${v.toFixed(3)}`;
+        return `$${v.toFixed(2)}`;
       }
 
       function fmtRate(r) {
@@ -685,6 +854,151 @@
         }
       }
 
+      // Client-side fallback enrichment if an older sidecar process hasn't reloaded server.mjs yet
+      function ensureEnrichedData(raw) {
+        if (!raw || raw.error || (raw.cost && Array.isArray(raw.byModel))) return raw;
+        const fallbackFam = CLIENT_CORE_FAMILIES.find((f) =>
+          String(raw.model?.modelId || '').toLowerCase().includes(f.familyId)
+        ) || CLIENT_CORE_FAMILIES[0];
+        const p = fallbackFam.pricing;
+        const enrichedHistory = (raw.history || []).map((h) => {
+          const inputCostUsd = ((h.inputTokens || 0) * p.input) / 1e6;
+          const cacheCostUsd = ((h.cacheReadTokens || 0) * p.cacheRead) / 1e6;
+          const outputCostUsd = ((h.outputTokens || 0) * p.output) / 1e6;
+          return {
+            ...h,
+            familyId: fallbackFam.familyId,
+            familyName: fallbackFam.familyName,
+            familyShortName: fallbackFam.shortName,
+            modelDisplayName: raw.model?.displayName || fallbackFam.familyName,
+            cost: {
+              inputCostUsd,
+              cacheCostUsd,
+              outputCostUsd,
+              totalCostUsd: inputCostUsd + cacheCostUsd + outputCostUsd,
+              cacheSavedUsd: ((h.cacheReadTokens || 0) * (p.input - p.cacheRead)) / 1e6,
+            },
+          };
+        });
+        const tot = raw.totals || {};
+        const inputCostUsd = ((tot.totalNetInput || 0) * p.input) / 1e6;
+        const cacheCostUsd = ((tot.totalCacheRead || 0) * p.cacheRead) / 1e6;
+        const outputCostUsd = ((tot.totalOutput || 0) * p.output) / 1e6;
+        const totalCostUsd = inputCostUsd + cacheCostUsd + outputCostUsd;
+        const cacheSavedUsd = ((tot.totalCacheRead || 0) * (p.input - p.cacheRead)) / 1e6;
+        return {
+          ...raw,
+          cost: {
+            totalCostUsd,
+            inputCostUsd,
+            cacheCostUsd,
+            outputCostUsd,
+            cacheSavedUsd,
+            latestStepCostUsd: enrichedHistory[enrichedHistory.length - 1]?.cost?.totalCostUsd || 0,
+          },
+          byModel: enrichedHistory.length
+            ? [{
+                familyId: fallbackFam.familyId,
+                familyName: fallbackFam.familyName,
+                shortName: fallbackFam.shortName,
+                calls: enrichedHistory.length,
+                avgTokPerSec: raw.speed?.avgTokPerSec ?? null,
+                totalTokens: tot.totalAllTokens || 0,
+                costUsd: totalCostUsd,
+              }]
+            : [],
+          history: enrichedHistory,
+        };
+      }
+
+      function populateFamilySelect(byModel = []) {
+        const sel = $('family-select');
+        const usedModels = (byModel || []).filter((m) => (m.calls || 0) > 0);
+
+        const totalCalls = usedModels.reduce((acc, m) => acc + (m.calls || 0), 0);
+        const totalUsd = usedModels.reduce((acc, m) => acc + (m.costUsd || 0), 0);
+
+        sel.textContent = '';
+        const allOpt = document.createElement('option');
+        allOpt.value = 'all';
+        allOpt.textContent = totalCalls > 0
+          ? `Σ 全部模型 (${totalCalls}步 · ${fmtUsd(totalUsd, { compact: true })})`
+          : 'Σ 全部模型 (暂无调用)';
+        sel.appendChild(allOpt);
+
+        for (const u of usedModels) {
+          const opt = document.createElement('option');
+          opt.value = u.familyId;
+          opt.textContent = `${u.familyName} (${u.calls}步 · ${fmtUsd(u.costUsd, { compact: true })})`;
+          sel.appendChild(opt);
+        }
+
+        if ([...sel.options].some((o) => o.value === state.selectedFamily)) {
+          sel.value = state.selectedFamily;
+          return false;
+        }
+        const hadStaleFilter = state.selectedFamily !== 'all';
+        state.selectedFamily = 'all';
+        sel.value = 'all';
+        return hadStaleFilter;
+      }
+
+      function renderModelsTable(data) {
+        const tbody = $('models-tbody');
+        const hint = $('models-hint');
+        tbody.textContent = '';
+        const rows = data?.byModel || [];
+
+        if (state.selectedFamily !== 'all') {
+          hint.textContent = '再次点击恢复全部';
+          hint.className = 'badge accent';
+        } else {
+          hint.textContent = rows.length ? `${rows.length} 类模型 · 点击筛选` : '暂无记录';
+          hint.className = 'badge';
+        }
+
+        if (!rows.length) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 5;
+          td.style.textAlign = 'center';
+          td.style.color = 'var(--td-faint)';
+          td.textContent = '当前会话暂无模型调用';
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        for (const m of rows) {
+          const tr = document.createElement('tr');
+          tr.className = 'clickable-row' + (state.selectedFamily === m.familyId ? ' active-row' : '');
+          tr.title = m.pricing
+            ? `参考单价 ($/1M): 输入 $${m.pricing.input} · 缓存读 $${m.pricing.cacheRead} · 输出 $${m.pricing.output}`
+            : m.familyName;
+          tr.addEventListener('click', () => {
+            state.selectedFamily = state.selectedFamily === m.familyId ? 'all' : m.familyId;
+            $('family-select').value = state.selectedFamily;
+            pollStats({ immediate: true });
+          });
+
+          const cells = [
+            m.familyName,
+            String(m.calls || 0),
+            m.avgTokPerSec != null ? fmtRate(m.avgTokPerSec) : '—',
+            fmtNum(m.totalTokens),
+            fmtUsd(m.costUsd),
+          ];
+          cells.forEach((txt, idx) => {
+            const td = document.createElement('td');
+            if (idx > 0) td.className = 'mono' + (idx === 4 ? ' cost-cell' : '');
+            if (idx === 0) td.style.fontFamily = 'var(--font-sans)';
+            td.textContent = txt;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        }
+      }
+
       function renderChart(data) {
         const wrap = $('chart-wrap');
         const tooltip = $('chart-tooltip');
@@ -693,7 +1007,9 @@
           wrap.textContent = '';
           const empty = document.createElement('div');
           empty.className = 'chart-empty';
-          empty.textContent = '暂无模型调用记录';
+          empty.textContent = state.selectedFamily !== 'all'
+            ? '当前所选模型在此会话中暂无调用记录'
+            : '暂无模型调用记录';
           wrap.appendChild(empty);
           return;
         }
@@ -702,15 +1018,21 @@
         const points = history.slice(-32).map((h) => {
           let val = null;
           let label = '';
+          const mTag = h.familyShortName || h.familyName || '';
           if (state.chartMode === 'speed') {
             val = h.tokPerSec;
-            label = val != null ? `${fmtRate(val)} tok/s (${fmtExact(h.outputTokens)} tok / ${fmtDuration(h.durationMs)})` : '未测速';
+            label = val != null
+              ? `${mTag} · ${fmtRate(val)} tok/s (${fmtExact(h.outputTokens)} tok / ${fmtDuration(h.durationMs)})`
+              : `${mTag} · 未测速`;
+          } else if (state.chartMode === 'cost') {
+            val = h.cost?.totalCostUsd ?? 0;
+            label = `${mTag} · ${fmtUsd(val)} (输入 ${fmtNum(h.inputTokens)} · 缓存 ${fmtNum(h.cacheReadTokens)} · 输出 ${fmtNum(h.outputTokens)})`;
           } else if (state.chartMode === 'context') {
             val = limit > 0 ? (h.promptTokens / limit) * 100 : 0;
-            label = `${fmtPct(val)}% (${fmtNum(h.promptTokens)} / ${fmtNum(limit)})`;
+            label = `${mTag} · ${fmtPct(val)}% (${fmtNum(h.promptTokens)} / ${fmtNum(limit)})`;
           } else {
             val = h.cacheHitRate;
-            label = val != null ? `${fmtPct(val)}% (缓存 ${fmtNum(h.cacheReadTokens)})` : '—';
+            label = val != null ? `${mTag} · ${fmtPct(val)}% (缓存 ${fmtNum(h.cacheReadTokens)})` : '—';
           }
           return { stepIndex: h.stepIndex, val, label };
         });
@@ -720,12 +1042,18 @@
           wrap.textContent = '';
           const empty = document.createElement('div');
           empty.className = 'chart-empty';
-          empty.textContent = '当前模式尚无有效数据点（下一轮回复即可记录 Hook 测速）';
+          empty.textContent = '当前模式尚无有效数据点';
           wrap.appendChild(empty);
           return;
         }
 
-        const maxVal = state.chartMode === 'speed' ? Math.max(...validVals, 10) : 100;
+        const rawMax =
+          state.chartMode === 'speed'
+            ? Math.max(...validVals, 10)
+            : state.chartMode === 'cost'
+              ? Math.max(...validVals, 0.005) * 1.1
+              : 100;
+        const maxVal = Number.isFinite(rawMax) && rawMax > 0 ? rawMax : 1;
         const w = 320;
         const h = 110;
         const padX = 10;
@@ -733,13 +1061,19 @@
         const plotW = w - padX * 2;
         const plotH = h - padY * 2;
 
+        const strokeColor =
+          state.chartMode === 'cache'
+            ? 'var(--td-teal)'
+            : state.chartMode === 'cost'
+              ? 'var(--td-emerald)'
+              : 'var(--td-accent)';
+
         const svgNS = 'http://www.w3.org/2000/svg';
         const svg = document.createElementNS(svgNS, 'svg');
         svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
         svg.setAttribute('preserveAspectRatio', 'none');
         svg.setAttribute('class', 'chart-svg');
 
-        // Baseline grid
         for (const frac of [0.25, 0.5, 0.75, 1]) {
           const y = padY + plotH * (1 - frac);
           const line = document.createElementNS(svgNS, 'line');
@@ -759,12 +1093,11 @@
           return { x, y, ...p };
         });
 
-        // Polyline connecting valid points
         const validCoords = coords.filter((c) => c.y != null);
         if (validCoords.length >= 2) {
           const poly = document.createElementNS(svgNS, 'polyline');
           poly.setAttribute('fill', 'none');
-          poly.setAttribute('stroke', state.chartMode === 'cache' ? 'var(--td-teal)' : 'var(--td-accent)');
+          poly.setAttribute('stroke', strokeColor);
           poly.setAttribute('stroke-width', '2');
           poly.setAttribute('stroke-linejoin', 'round');
           poly.setAttribute('stroke-linecap', 'round');
@@ -777,7 +1110,7 @@
           circle.setAttribute('cx', c.x.toFixed(1));
           circle.setAttribute('cy', c.y.toFixed(1));
           circle.setAttribute('r', '3.3');
-          circle.setAttribute('fill', state.chartMode === 'cache' ? 'var(--td-teal)' : 'var(--td-accent)');
+          circle.setAttribute('fill', strokeColor);
           circle.style.cursor = 'pointer';
           circle.addEventListener('mouseenter', () => {
             tooltip.textContent = `Step #${c.stepIndex} · ${c.label}`;
@@ -792,24 +1125,35 @@
       function renderTable(data) {
         const tbody = $('calls-tbody');
         tbody.textContent = '';
-        const history = [...(data?.history || [])].reverse().slice(0, 30);
+        const history = [...(data?.history || [])].reverse().slice(0, 35);
         $('calls-count').textContent = `${data?.totals?.plannerCalls || 0} 次调用`;
 
         for (const row of history) {
           const tr = document.createElement('tr');
-          const cells = [
-            `#${row.stepIndex}`,
+          tr.title = `${row.modelDisplayName || row.familyName || 'Auto'} · 耗时 ${fmtDuration(row.durationMs)} · 缓存命中 ${fmtPct(row.cacheHitRate)}%`;
+
+          const tdStep = document.createElement('td');
+          tdStep.textContent = `#${row.stepIndex}`;
+          tr.appendChild(tdStep);
+
+          const tdModel = document.createElement('td');
+          const pill = document.createElement('span');
+          pill.className = 'model-pill';
+          pill.textContent = row.familyShortName || row.familyName || 'Auto';
+          tdModel.appendChild(pill);
+          tr.appendChild(tdModel);
+
+          const restCells = [
             row.tokPerSec != null ? fmtRate(row.tokPerSec) : '—',
             fmtNum(row.outputTokens),
-            row.cacheHitRate != null ? `${fmtPct(row.cacheHitRate)}%` : '—',
             fmtNum(row.promptTokens),
-            fmtDuration(row.durationMs),
+            fmtUsd(row.cost?.totalCostUsd ?? 0),
           ];
-          cells.forEach((txt, i) => {
+          restCells.forEach((txt, idx) => {
             const td = document.createElement('td');
-            if (i > 0) td.className = 'mono';
+            td.className = 'mono' + (idx === 3 ? ' cost-cell' : '');
             td.textContent = txt;
-            if (i === 1 && row.timingQuality !== 'unmeasured') {
+            if (idx === 0 && row.timingQuality !== 'unmeasured') {
               td.title = `计时来源: ${qualityLabel(row.timingQuality).text}`;
             }
             tr.appendChild(td);
@@ -818,12 +1162,14 @@
         }
       }
 
-      function renderStats(data) {
+      function renderStats(rawData) {
+        const data = ensureEnrichedData(rawData);
+        if (!data || typeof data !== 'object') return;
         state.lastData = data;
 
         const pill = $('status-pill');
         const statusText = $('status-text');
-        pill.classList.remove('live', 'generating');
+        pill.classList.remove('live', 'generating', 'warn');
         if (data.error) {
           statusText.textContent = '无活跃会话';
           $('footer-note').textContent = data.error;
@@ -832,10 +1178,10 @@
 
         if (data.generating) {
           pill.classList.add('generating');
-          statusText.textContent = `生成中 ${fmtDuration(data.activeElapsedMs)}`;
+          statusText.textContent = data.activeElapsedMs > 0 ? `生成中 ${fmtDuration(data.activeElapsedMs)}` : '生成中';
         } else {
           pill.classList.add('live');
-          statusText.textContent = '实时监控';
+          statusText.textContent = data.scope === 'all' ? `汇总 ${data.sessionsCount || 0} 会话` : '实时监控';
         }
 
         const hookBadge = $('hook-badge');
@@ -843,9 +1189,24 @@
           hookBadge.textContent = `Hook 已挂载 (${data.hookEventsCount})`;
           hookBadge.className = 'badge ok';
         } else {
-          hookBadge.textContent = '等待 Hook 事件';
-          hookBadge.className = 'badge warn';
+          hookBadge.textContent = '历史/监听模式';
+          hookBadge.className = 'badge';
         }
+
+        const resetStaleFilter = populateFamilySelect(data.byModel || []);
+        if (resetStaleFilter) {
+          pollStats({ immediate: true });
+          return;
+        }
+
+        // 0. Equivalent API Cost (USD)
+        const co = data.cost || {};
+        setValueWithUnit($('cost-value'), fmtUsd(co.totalCostUsd), 'USD');
+        $('cost-saved-badge').textContent = `缓存已省 ${fmtUsd(co.cacheSavedUsd || 0)}`;
+        $('cost-step').textContent = `最近一步 ${fmtUsd(co.latestStepCostUsd || 0)}`;
+        $('cost-input').textContent = fmtUsd(co.inputCostUsd || 0);
+        $('cost-cache').textContent = fmtUsd(co.cacheCostUsd || 0);
+        $('cost-output').textContent = fmtUsd(co.outputCostUsd || 0);
 
         // 1. Speed
         const sp = data.speed || {};
@@ -878,47 +1239,58 @@
 
         // 4. Context
         const ctx = data.context || {};
-        const ctxPct = ctx.percent || 0;
-        setValueWithUnit($('ctx-value'), fmtPct(ctxPct), '%');
         const ctxBar = $('ctx-bar');
         const ctxBadge = $('ctx-badge');
-        ctxBar.style.width = `${Math.min(100, Math.max(0, ctxPct))}%`;
         ctxBar.classList.remove('ok', 'warn', 'bad');
         ctxBadge.classList.remove('ok', 'warn', 'bad');
-        if (ctxPct >= 85) {
-          ctxBar.classList.add('bad');
-          ctxBadge.classList.add('bad');
-          ctxBadge.textContent = '接近上限';
-        } else if (ctxPct >= 60) {
-          ctxBar.classList.add('warn');
-          ctxBadge.classList.add('warn');
-          ctxBadge.textContent = '较高';
-        } else {
+
+        if (data.scope === 'all') {
+          setValueWithUnit($('ctx-value'), String(data.sessionsCount || 0), '个会话');
+          ctxBar.style.width = '100%';
           ctxBar.classList.add('ok');
-          ctxBadge.classList.add('ok');
-          ctxBadge.textContent = '充足';
+          ctxBadge.textContent = '跨会话汇总';
+          $('ctx-detail').textContent = `累计调用 ${tot.plannerCalls || 0} 步`;
+          $('ctx-projected').textContent = `涉及 ${(data.byModel || []).length} 类模型`;
+        } else {
+          const ctxPct = ctx.percent || 0;
+          setValueWithUnit($('ctx-value'), fmtPct(ctxPct), '%');
+          ctxBar.style.width = `${Math.min(100, Math.max(0, ctxPct))}%`;
+          if (ctxPct >= 85) {
+            ctxBar.classList.add('bad');
+            ctxBadge.classList.add('bad');
+            ctxBadge.textContent = '接近上限';
+          } else if (ctxPct >= 60) {
+            ctxBar.classList.add('warn');
+            ctxBadge.classList.add('warn');
+            ctxBadge.textContent = '较高';
+          } else {
+            ctxBar.classList.add('ok');
+            ctxBadge.classList.add('ok');
+            ctxBadge.textContent = '充足';
+          }
+          $('ctx-detail').textContent = `${fmtNum(ctx.currentTokens)} / ${fmtNum(ctx.limitTokens)}`;
+          $('ctx-projected').textContent = `下轮约 ${fmtPct(ctx.projectedPercent)}%`;
         }
-        $('ctx-detail').textContent = `${fmtNum(ctx.currentTokens)} / ${fmtNum(ctx.limitTokens)}`;
-        $('ctx-projected').textContent = `下轮约 ${fmtPct(ctx.projectedPercent)}%`;
 
-        // Sync model dropdown if manual override is not forcing something else
-        const modelSel = $('model-select');
-        if (data.model?.modelId && [...modelSel.options].some((o) => o.value === data.model.modelId)) {
-          modelSel.value = data.model.modelId;
-        }
-
+        renderModelsTable(data);
         renderChart(data);
         renderTable(data);
 
         const tsStr = new Date(data.updatedAtMs || Date.now()).toLocaleTimeString('zh-CN', { hour12: false });
-        $('footer-note').textContent = `会话 ${data.conversationId.slice(0, 8)}… · 模型 ${data.model?.displayName || 'Auto'} · 更新于 ${tsStr}`;
+        const convShort = String(data.conversationId || '').slice(0, 8);
+        const scopeLabel = data.scope === 'all' ? '全部近期会话' : `会话 ${convShort || '—'}…`;
+        $('footer-note').textContent = `${scopeLabel} · 当前模型 ${data.model?.displayName || 'Auto'} · 更新于 ${tsStr}`;
       }
 
-      async function loadConversationsAndModels() {
+      async function loadConversationsAndFamilies() {
         try {
           const res = await apiFetch('/api/conversations', { method: 'GET' });
           if (!res.ok) return;
           const payload = await res.json();
+
+          if (Array.isArray(payload.families) && payload.families.length) {
+            state.families = payload.families;
+          }
 
           const convSel = $('conv-select');
           convSel.textContent = '';
@@ -932,81 +1304,112 @@
             convSel.appendChild(opt);
           };
 
+          const recentList = payload.recent || [];
+          const activeEntry = recentList.find((r) => r.conversationId === state.activeConvId);
           if (state.activeConvId) {
-            addConvOption(state.activeConvId, `当前对话 (${state.activeConvId.slice(0, 8)}…)`);
+            const titlePart = activeEntry?.title ? activeEntry.title : `${state.activeConvId.slice(0, 8)}…`;
+            addConvOption(state.activeConvId, `当前: ${titlePart}`);
           }
-          for (const item of payload.recent || []) {
-            const dt = new Date(item.updatedAtMs).toLocaleTimeString('zh-CN', { hour12: false });
-            addConvOption(item.conversationId, `${item.conversationId.slice(0, 8)}… · ${dt}`);
+
+          if (recentList.length > 0) {
+            addConvOption('all', `Σ 全部近期会话汇总 (${recentList.length} 个)`);
           }
+
+          for (const item of recentList) {
+            const dt = new Date(item.updatedAtMs).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false });
+            const label = item.title
+              ? `${item.title} · ${dt}`
+              : `${item.conversationId.slice(0, 8)}… · ${dt}`;
+            addConvOption(item.conversationId, label);
+          }
+
           if (!state.selectedConvId) {
-            state.selectedConvId = state.activeConvId || payload.defaultConversationId || payload.recent?.[0]?.conversationId || '';
+            state.selectedConvId = state.activeConvId || payload.defaultConversationId || recentList[0]?.conversationId || '';
           }
-          if (state.selectedConvId) {
+          if (state.selectedConvId && [...convSel.options].some((o) => o.value === state.selectedConvId)) {
             convSel.value = state.selectedConvId;
-          }
-
-          const modelSel = $('model-select');
-          modelSel.textContent = '';
-          const autoOpt = document.createElement('option');
-          autoOpt.value = '';
-          autoOpt.textContent = '模型上限: 自动检测';
-          modelSel.appendChild(autoOpt);
-
-          for (const m of payload.models || []) {
-            const opt = document.createElement('option');
-            opt.value = m.id;
-            opt.textContent = `${m.displayName} (${fmtNum(m.maxTokens)})`;
-            modelSel.appendChild(opt);
           }
         } catch {
           // Ignore transient boot error.
         }
       }
 
-      async function pollStats() {
+      async function pollStats({ immediate = false } = {}) {
+        if (state.pollTimer) {
+          clearTimeout(state.pollTimer);
+          state.pollTimer = null;
+        }
+        if (immediate && state.activeAbort) {
+          try {
+            state.activeAbort.abort();
+          } catch {
+            // Ignore abort error.
+          }
+        }
+
+        const seq = ++state.pollSeq;
+        const abortCtrl = new AbortController();
+        state.activeAbort = abortCtrl;
+
         try {
           const targetId = state.selectedConvId || state.activeConvId || '';
-          const qs = targetId ? `?conversationId=${encodeURIComponent(targetId)}` : '';
-          const res = await apiFetch(`/api/stats${qs}`, { method: 'GET' });
+          const params = new URLSearchParams();
+          if (targetId) params.set('conversationId', targetId);
+          if (state.selectedFamily && state.selectedFamily !== 'all') {
+            params.set('family', state.selectedFamily);
+          }
+          const qs = params.toString() ? `?${params.toString()}` : '';
+          const res = await apiFetch(`/api/stats${qs}`, { method: 'GET', signal: abortCtrl.signal });
+          if (seq !== state.pollSeq) return;
+
           if (res.ok) {
             const data = await res.json();
+            if (seq !== state.pollSeq) return;
+            state.consecutiveErrors = 0;
             renderStats(data);
-            scheduleNextPoll(data.generating ? 700 : 2000);
+            const hiddenDelay = 12000;
+            const activeDelay = data.generating ? 700 : 2000;
+            scheduleNextPoll(document.hidden ? hiddenDelay : activeDelay);
             return;
           }
-        } catch {
-          // Retry after backoff.
+        } catch (err) {
+          if (seq !== state.pollSeq || err?.name === 'AbortError') return;
         }
-        scheduleNextPoll(2500);
+
+        state.consecutiveErrors += 1;
+        if (state.consecutiveErrors >= 2) {
+          const pill = $('status-pill');
+          pill.classList.remove('live', 'generating');
+          pill.classList.add('warn');
+          $('status-text').textContent = '重连中…';
+        }
+        const backoffMs = Math.min(10000, 2000 * state.consecutiveErrors);
+        scheduleNextPoll(document.hidden ? 15000 : backoffMs);
       }
 
       function scheduleNextPoll(delayMs) {
         if (state.pollTimer) clearTimeout(state.pollTimer);
-        state.pollTimer = setTimeout(pollStats, delayMs);
+        state.pollTimer = setTimeout(() => pollStats(), delayMs);
       }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          pollStats({ immediate: true });
+        }
+      });
 
       $('conv-select').addEventListener('change', (e) => {
         state.selectedConvId = e.target.value;
-        pollStats();
+        pollStats({ immediate: true });
       });
 
-      $('model-select').addEventListener('change', async (e) => {
-        const convId = state.selectedConvId || state.activeConvId;
-        if (!convId) return;
-        try {
-          await apiFetch('/api/override', {
-            method: 'POST',
-            body: JSON.stringify({ conversationId: convId, modelId: e.target.value }),
-          });
-        } catch {
-          // Ignore failure.
-        }
-        pollStats();
+      $('family-select').addEventListener('change', (e) => {
+        state.selectedFamily = e.target.value || 'all';
+        pollStats({ immediate: true });
       });
 
       $('refresh-btn').addEventListener('click', () => {
-        loadConversationsAndModels().then(pollStats);
+        loadConversationsAndFamilies().then(() => pollStats({ immediate: true }));
       });
 
       document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -1018,7 +1421,8 @@
         });
       });
 
-      loadConversationsAndModels().then(pollStats);
+      populateFamilySelect([]);
+      loadConversationsAndFamilies().then(pollStats);
     })();
   </script>
 </body>
